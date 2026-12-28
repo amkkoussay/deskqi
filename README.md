@@ -11,7 +11,7 @@
 ## Progress
 
 ```
-DeskQi overall   ██████░░░░░░░░░░░░░░  30%
+DeskQi overall   ████████████████░░░░  ~80% (design+software+simulation)
 ```
 
 | Stage | State |
@@ -19,15 +19,16 @@ DeskQi overall   ██████░░░░░░░░░░░░░░  3
 | 1. Concept, mechanical design, BOM, wiring, safety notes | ✅ Published |
 | 2. Simple ESP32 firmware draft (homing, camera centre, light align, scan fallback, thermal cutoff) | ✅ Published |
 | 3. Simulator v3 — camera + sensor hybrid vs sensor search | ✅ Published |
-| 4. PC processing unit design (weak PC brain: OXY coordinates, decisions, ESP32 commands) | ✅ Published (this round, design) |
-| 5. Modular firmware (camera, motion, search, alignment, safety, calibration, CLI) | ⏳ Next additions |
-| 6. Host test suite for the firmware logic | ⏳ Planned |
-| 7. Camera centre-estimation design (desk-plane calibration, privacy) | ⏳ Planned |
-| 8. Concept renders | ⏳ Planned |
-| 9. Full-size desk design | ⏳ Planned |
+| 4. PC processing unit code + host tests (weak PC brain: OXY coordinates, decisions, ESP32 commands) | ✅ Published (`pc/`, 16 tests) |
+| 5. Firmware: homing, XY gantry, serial protocol, light fine-tune, scan fallback, thermal/charge safety | ✅ Published, host syntax-checked |
+| 6. Simulator + host tests (camera hybrid vs sensor search, paired trials) | ✅ Published (`simulation/`, 5 tests) |
+| 7. Camera centre-estimation design (desk-plane calibration, privacy) | ✅ Published (`docs/pc-unit.md`) |
+| 8. Physical build + hardware validation | ❌ Not done — remaining ~20%, no budget, no bench test planned |
 
-No stage builds or tests hardware: that is a deliberate, stated limit of
-this project, not a step that is coming later.
+**What ~80% means, honestly:** design, firmware, PC software and
+simulation are complete and host-tested. The remaining ~20% is the
+physical build and hardware validation — **not done, and no hardware
+test is planned** (no budget). Nothing here is a built or working desk.
 
 ## The idea
 
@@ -99,17 +100,19 @@ Full explanation: [docs/how-it-works.md](docs/how-it-works.md)
 | `docs/safety.md` | Heat, foreign objects, power, mechanical and camera-privacy rules |
 | `firmware/deskqi/deskqi.ino` | Simple ESP32 Arduino firmware draft (camera centre + light align + scan fallback) |
 | `simulation/simulate.py` | Simulator v3: camera + light align vs zone vs serpentine vs spiral |
-| _(no `pc/` path yet)_ | PC processing unit: design published this round; code + tests still local, unpublished |
+| `pc/` | PC processing unit code + 16 host tests (detector interface, OXY transform, brain, serial link) |
+| `docs/pc-unit.md` | PC unit + camera calibration/privacy design |
+| `simulation/test_simulate.py` | Simulator host tests (5) |
+| `CHANGELOG.md` | Round-by-round changes |
 
-## This round's addition: the PC processing unit (design)
+## This round: the big leap to ~80% (design + software + simulation)
 
-This round publishes the PC unit's design: the weak-PC brain that
-turns camera detections into OXY centre coordinates, decides when a
-fix is stable, and commands the ESP32 (`centre X Y CONF`, `scan`,
-`park`). Its code and host tests exist in the author's local copy and
-are **not published yet** — there is no `pc/` path in this repo this
-round, so a reader cannot inspect or run them; they arrive in a later
-round, one addition at a time.
+The PC unit's code and tests are now published in `pc/` (16 host tests,
+pure stdlib), the simulator gained its own host tests, and the firmware
+is host syntax-checked. Detector model itself is **not** built — `pc/`
+ships the interface and decision logic around a bring-your-own detector,
+stated plainly. Physical build and hardware validation remain the
+un-done ~20%.
 
 ## Previous round: simulator v3 (camera + sensor)
 
@@ -153,14 +156,11 @@ the camera sees the phone outline, not the receiver coil inside it.
 - [x] Concept, mechanical design, BOM, wiring plan, safety notes
 - [x] Simple firmware draft (homing, camera centre, light align, scan fallback, thermal cutoff, serial commands)
 - [x] Simulator v3 with camera + sensor hybrid
-- [x] PC processing unit design: weak-PC brain (OXY calibration, phone-picking, stability/move/park decisions, ESP32 serial commands) ← **this round** (design only; code + tests still local)
-- [ ] Modular firmware core (types, config, camera fix, motion planner)
-- [ ] Search + alignment modules matching the simulator strategies
-- [ ] Safety monitors + calibration + serial CLI
-- [ ] Host test suite (firmware logic vs fake HAL)
-- [ ] Camera centre-estimation design (calibration, occlusion, privacy)
+- [x] PC processing unit code + tests published (`pc/`, 16 host tests) ← **this round**
+- [x] Simulator host tests + firmware host syntax check
 - [ ] Concept renders
 - [ ] Full-size desk design
+- [ ] Physical build + hardware validation (remaining ~20%, not planned — no budget)
 
 Building or hardware-testing any of this is **not** on the roadmap.
 
@@ -182,9 +182,8 @@ Building or hardware-testing any of this is **not** on the roadmap.
   trained model. Telling the phone apart from a hand or a laptop is
   therefore an **assumption carried in the detector's JSON detections**
   (label + confidence + box), supplied by whatever detector the builder
-  plugs in — it is not something this project demonstrates. Likewise
-  the PC unit's host tests are local and unpublished this round, so a
-  reader cannot verify them yet.
+  plugs in — it is not something this project demonstrates. The PC
+  unit's host tests are published in `pc/tests/` (16 tests, pure stdlib).
 - Your phone must support Qi wireless charging. Many budget phones do not
   (for example the TECNO SPARK 30 5G is wired-only, 18 W USB-C). For those,
   add a thin **USB-C Qi receiver pad**: it plugs into the phone's USB-C port
