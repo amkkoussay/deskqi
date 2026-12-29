@@ -1,6 +1,6 @@
 # December 28, 2026: Published the full design and software
 
-![DeskQi full assembly render](images/hero.webp)
+![DeskQi full assembly render](https://deskqi.vercel.app/assets/hero.webp)
 
 Published the complete design package: mechanical design docs, ESP32
 firmware, the PC unit (camera calibration, detector interface, decision
