@@ -1,0 +1,19 @@
+Part,Qty,Unit price (USD),Total (USD),Link,Notes
+ESP32 dev board (ESP32-WROOM-32),1,7,7,https://www.aliexpress.com/wholesale?SearchText=ESP32-WROOM-32+devkit,Any common devkit
+Qi transmitter module 10-15W with detection/status output,1,10,10,https://www.aliexpress.com/wholesale?SearchText=Qi+wireless+charging+transmitter+module+15W,Must expose a detection signal (status LED pin or FOD pin)
+NEMA 17 stepper motor 40mm,2,11,22,https://www.aliexpress.com/wholesale?SearchText=NEMA+17+stepper+motor+40mm,1.5-1.8 A
+TMC2209 stepper driver,2,5,10,https://www.aliexpress.com/wholesale?SearchText=TMC2209+stepper+driver,Quiet StealthChop
+12V power supply 3A or more,1,11,11,https://www.aliexpress.com/wholesale?SearchText=12V+3A+power+supply,Motors + buck to Qi module
+Buck converter 12V to 9V/5V 2A or more,1,3,3,https://www.aliexpress.com/wholesale?SearchText=buck+converter+12V+to+5V+2A,Match Qi module input
+MGN12 linear rail 400mm + carriage,2,12,24,https://www.aliexpress.com/wholesale?SearchText=MGN12+linear+rail+400mm,Or 8mm rods + LM8UU cheaper
+GT2 belt + 20T pulleys + idlers set,1,9,9,https://www.aliexpress.com/wholesale?SearchText=GT2+belt+20T+pulley+set,Or T8 lead screws
+Microswitch / optical endstop,2,2,4,https://www.aliexpress.com/wholesale?SearchText=optical+endstop+3d+printer,X and Y homing
+NTC thermistor 10k + 10k resistor,1,1,1,https://www.aliexpress.com/wholesale?SearchText=NTC+thermistor+10k,Coil temperature
+2020 aluminium extrusion + brackets (2m),1,14,14,https://www.aliexpress.com/wholesale?SearchText=2020+aluminium+extrusion,Frame
+Acrylic sheet 3-5mm 450x350mm,1,9,9,https://www.aliexpress.com/wholesale?SearchText=acrylic+sheet+3mm,Desktop panel (non-metal over charging zone)
+Cable chain 10x15mm 1m,1,6,6,https://www.aliexpress.com/wholesale?SearchText=cable+chain+10x15mm,X-axis cable management
+Wire connectors screws heat-shrink,1,7,7,https://www.aliexpress.com/wholesale?SearchText=wire+connector+kit,The usual drawer tax
+USB-C Qi receiver pad,1,5,5,https://www.aliexpress.com/wholesale?SearchText=USB-C+Qi+receiver+pad,Only if phone has no built-in Qi (e.g. TECNO SPARK 30 5G)
+USB camera,1,10,10,https://www.aliexpress.com/wholesale?SearchText=USB+camera+1080p,Sees the phone; frames go to PC only never stored/uploaded
+Camera mount arm/shelf,1,6,6,https://www.aliexpress.com/wholesale?SearchText=camera+mount+arm,Must see whole charging area
+TOTAL (small design reusing an owned PC),,,158,,Rough AliExpress-class prices; nothing bought yet - design stage
