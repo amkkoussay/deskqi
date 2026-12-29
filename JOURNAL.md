@@ -1,6 +1,4 @@
-# DeskQi journal
-
-## 2026-12-28 — Published the full design and software
+# December 28, 2026: Published the full design and software
 
 ![DeskQi full assembly render](images/hero.webp)
 
